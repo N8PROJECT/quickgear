@@ -38,3 +38,24 @@
 @media(max-width:519px){.header-row{gap:2px 10px}.desktop-nav{gap:22px;padding-bottom:8px}.hero-content{padding-top:136px;padding-bottom:44px}}
 @media(max-width:380px){.header-row{min-height:66px;gap:1px 7px}.desktop-nav{gap:18px;padding-bottom:7px}.hero-content{padding-top:126px;padding-bottom:40px}.hero-location{font-size:.7rem}.service-card{padding:18px}}
 @media(hover:none){.service-card:hover,.button:hover{transform:none}.service-card:hover{border-color:var(--line);box-shadow:0 6px 20px #10182808}}
+.header-row{position:relative}
+.brand-image{display:block;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 5px #0004)}
+.desktop-nav{display:none}
+.header-actions{display:flex;align-items:center;gap:8px}
+.mobile-menu-toggle{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #ffffff55;border-radius:8px;background:#ffffff12;color:#fff;cursor:pointer;text-shadow:none;transition:background .2s ease,border-color .2s ease}
+.mobile-menu-toggle:hover,.mobile-menu-toggle.active{background:#ffffff22;border-color:#ffffff88}
+.burger-icon{position:relative;display:grid;align-content:center;gap:5px;width:19px;height:19px}
+.burger-icon i{display:block;width:19px;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .18s ease}
+.mobile-menu-toggle.active .burger-icon i:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-menu-toggle.active .burger-icon i:nth-child(2){opacity:0}
+.mobile-menu-toggle.active .burger-icon i:last-child{transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:5;display:grid;gap:3px;padding:8px;border:1px solid #ffffff2b;border-radius:12px;background:rgb(15 23 42 / .95);box-shadow:0 14px 36px #0005;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-shadow:none}
+.mobile-nav a{display:flex;align-items:center;min-height:46px;padding:10px 12px;border-radius:7px;color:#fff;font-size:.84rem;font-weight:650;transition:background .18s ease,color .18s ease}
+.mobile-nav a:hover,.mobile-nav a:focus-visible{background:#ffffff14;color:var(--yellow)}
+.mobile-booking-cta{display:flex;margin-top:4px;text-shadow:none}
+.site-header.menu-open:not(.is-scrolled){background:rgb(15 23 42 / .24)}
+@media(max-width:759px){.header-actions .header-cta{display:none}}
+@media(min-width:760px){.desktop-nav{display:flex}.mobile-menu-toggle{display:none}.mobile-nav{display:none}.mobile-booking-cta{display:none}}
+@media(max-width:380px){.header-actions{gap:6px}.mobile-menu-toggle{width:38px;height:40px}.header-cta{min-height:40px;padding:9px 9px;font-size:.68rem;gap:5px}}
+@media(max-width:380px){.brand-image{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.burger-icon i,.mobile-menu-toggle,.mobile-nav a{transition-duration:.01ms!important}}

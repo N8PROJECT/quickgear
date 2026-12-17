@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Bike, CalendarDays, Camera, Check, Clock3, MapPin, MessageCircle, ShieldCheck, Wrench } from "lucide-react";
 import { BookingSelector } from "./booking-selector";
 import { Reveal } from "./reveal";
@@ -23,14 +24,19 @@ const reviews = [
   { quote: "Doorstep collection was super convenient. Picked up and returned on schedule, without me having to cross the island.", name: "Foldie owner", source: "Google review" },
 ];
 
-function Brand({ inverse = false }: { inverse?: boolean }) {
+function Brand({ inverse = false, imageOnly = false }: { inverse?: boolean; imageOnly?: boolean }) {
   return <Link href="/" className={`brand${inverse ? " brand-inverse" : ""}`} aria-label="Quickgear Bicycle Services home">
-    <span className="brand-copy"><strong>quickgear</strong><small>BICYCLE SERVICES</small></span>
+    {imageOnly
+      ? <Image src="/images/logo.png" alt="Quickgear Bicycle Services" width={56} height={56} priority className="brand-image" />
+      : <span className="brand-copy"><strong>quickgear</strong><small>BICYCLE SERVICES</small></span>}
   </Link>;
 }
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -49,16 +55,51 @@ export function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
   return <header
-    className={`site-header${scrolled ? " is-scrolled" : ""}`}
+    className={`site-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " menu-open" : ""}`}
     style={scrolled ? { backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" } : undefined}
   >
     <div className="container header-row">
-      <Brand />
+      <Brand imageOnly />
       <nav className="desktop-nav" aria-label="Main navigation">
         <a href="/#services">Services</a><a href="/#why-us">Why Quickgear</a><a href="/#reviews">Reviews</a><a href="/#location">Location</a>
       </nav>
-      <a href={bookingUrl} className="button primary header-cta" target="_blank" rel="noreferrer">Book a service <ArrowRight size={16} /></a>
+      <div className="header-actions">
+        <a href={bookingUrl} className="button primary header-cta" target="_blank" rel="noreferrer">Book a service <ArrowRight size={16} /></a>
+        <button ref={menuButton} type="button" className={`mobile-menu-toggle${menuOpen ? " active" : ""}`} aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)}>
+          <span className="burger-icon" aria-hidden="true"><i /><i /><i /></span>
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {menuOpen && <motion.nav
+          id="mobile-navigation"
+          key="mobile-navigation"
+          className="mobile-nav"
+          aria-label="Mobile navigation"
+          initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={{ duration: reducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <a href="/#services" onClick={() => setMenuOpen(false)}>Services</a>
+          <a href="/#why-us" onClick={() => setMenuOpen(false)}>Why Quickgear</a>
+          <a href="/#reviews" onClick={() => setMenuOpen(false)}>Reviews</a>
+          <a href="/#location" onClick={() => setMenuOpen(false)}>Location</a>
+          <a href={bookingUrl} className="button primary mobile-booking-cta" target="_blank" rel="noreferrer">Book a service <ArrowRight size={16} /></a>
+        </motion.nav>}
+      </AnimatePresence>
     </div>
   </header>;
 }

@@ -11,6 +11,11 @@ export const metadata: Metadata = {
     description: "Honest bicycle repairs, servicing and islandwide doorstep collection in Singapore.",
     type: "website",
   },
+  icons: {
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
