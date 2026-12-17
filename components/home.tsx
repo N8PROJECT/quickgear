@@ -32,13 +32,27 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 36);
+    let frame = 0;
+    const update = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const next = window.scrollY > 36;
+        setScrolled((current) => current === next ? current : next);
+      });
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
-  return <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+  return <header
+    className={`site-header${scrolled ? " is-scrolled" : ""}`}
+    style={scrolled ? { backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" } : undefined}
+  >
     <div className="container header-row">
       <Brand />
       <nav className="desktop-nav" aria-label="Main navigation">
